@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Angel 💖</title>
+
+<link href=" https://vivek1014181.github.io/he/page2.html" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:#fff0f6;
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+}
+
+.page{
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+h1{
+  font-family:'Pacifico',cursive;
+  color:#ff4d88;
+}
+
+canvas{
+  background:white;
+  border-radius:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+  margin:20px 0;
+  touch-action:none;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d88;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+#msg{
+  margin-top:10px;
+  color:#ff4d88;
+  font-weight:bold;
+}
+
+/* Slow appearing text */
+#claimText{
+  font-size:42px;
+  color:#ff4d88;
+  font-family:'Pacifico',cursive;
+  opacity:0;
+  transform:scale(0.8);
+  transition:all 2s ease;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" loop>
+  <source src="lover.mp3" type="audio/mpeg">
+</audio>
+
+<div class="page">
+  <h1>Draw a Heart 💗</h1>
+  <p>Draw a heart to unlock your surprise, Angel ✨</p>
+
+  <canvas id="draw" width="320" height="320"></canvas>
+  <button onclick="checkHeart()">Done 💖</button>
+
+  <p id="msg"></p>
+  <div id="claimText">Now it's mine 💖</div>
+</div>
+
+<script>
+const canvas = document.getElementById("draw");
+const ctx = canvas.getContext("2d");
+const msg = document.getElementById("msg");
+const claimText = document.getElementById("claimText");
+
+let drawing = false;
+let points = [];
+
+/* 🎵 MUSIC SYSTEM */
+const music = document.getElementById("bgMusic");
+music.volume = 0;
+let musicStarted = false;
+
+function startMusic(){
+  if(musicStarted) return;
+  musicStarted = true;
+  music.play();
+
+  let vol = 0;
+  const fade = setInterval(()=>{
+    if(vol < 0.6){
+      vol += 0.02;
+      music.volume = vol;
+    } else {
+      clearInterval(fade);
+    }
+  }, 120);
+}
+
+/* Drawing functions */
+function getPos(e){
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (e.touches ? e.touches[0].clientX : e.clientX) - rect.left,
+    y: (e.touches ? e.touches[0].clientY : e.clientY) - rect.top
+  };
+}
+
+function start(e){
+  startMusic();
+  drawing = true;
+  const p = getPos(e);
+  points.push(p);
+}
+
+function draw(e){
+  if(!drawing) return;
+  const p = getPos(e);
+
+  ctx.lineWidth = 4;
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "#ff4d88";
+
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y);
+
+  points.push(p);
+}
+
+function stop(){
+  drawing = false;
+  ctx.beginPath();
+}
+
+canvas.addEventListener("mousedown", start);
+canvas.addEventListener("mousemove", draw);
+canvas.addEventListener("mouseup", stop);
+
+canvas.addEventListener("touchstart", start);
+canvas.addEventListener("touchmove", draw);
+canvas.addEventListener("touchend", stop);
+
+/* Heart check */
+function checkHeart(){
+
+  if(points.length < 60){
+    msg.innerText = "Hmm… that doesn't look like a heart 😜 Try again Angel 💖";
+    return;
+  }
+
+  let top = Math.min(...points.map(p=>p.y));
+  let bottom = Math.max(...points.map(p=>p.y));
+  let left = Math.min(...points.map(p=>p.x));
+  let right = Math.max(...points.map(p=>p.x));
+
+  let width = right - left;
+  let height = bottom - top;
+
+  if(height > width * 0.8){
+
+    msg.innerText = "";
+
+    // 💗 Show text
+    claimText.style.opacity = "1";
+    claimText.style.transform = "scale(1)";
+
+    // ⏳ After 3 seconds → go to Page 2
+    setTimeout(()=>{
+      window.location.href = "page2.html";
+    }, 3000);
+
+  } else {
+    msg.innerText = "Close… but I know you can draw a cuter heart 😏 Try again Angel 💖";
+  }
+}
+</script>
+
+</body>
+</html>

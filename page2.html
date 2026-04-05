@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome ❤️</title>
+
+<link href="https://vivek1014181.github.io/he/page3.html" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #fff3c4, #ffe08a, #ffd166);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    transition: background 1.5s ease;
+}
+
+/* Main Box */
+.main-box {
+    width: 92%;
+    height: 92%;
+    border: 10px solid #d81b60;
+    border-radius: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(255, 105, 180, 0.25) inset;
+    transition: all 1.5s ease;
+}
+
+/* First Text */
+.waiting-text {
+    position: absolute;
+    font-size: 38px;
+    font-weight: bold;
+    color: #b0004f;
+    right: -100%;
+    white-space: nowrap;
+    opacity: 0;
+    transition: all 2.5s ease;
+}
+
+.waiting-text.show {
+    right: 50%;
+    transform: translateX(50%);
+    opacity: 1;
+}
+
+/* 5-Line Message */
+.message-box {
+    position: absolute;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    color: #880e4f;
+    opacity: 0;
+    line-height: 1.3;
+    transition: opacity 2s ease;
+}
+
+/* Scatter Letters */
+.letter {
+    position: absolute;
+    font-size: 38px;
+    font-weight: bold;
+    color: #b0004f;
+    transition: all 2s ease;
+}
+
+/* Fade Out */
+.fade-out {
+    opacity: 0 !important;
+    transition: opacity 1s ease;
+}
+
+/* Ring */
+.ring {
+    position: absolute;
+    font-size: 150px;
+    top: -300px;
+    opacity: 0;
+    transition: all 2s ease;
+}
+
+.ring.drop {
+    top: 40%;
+    opacity: 1;
+}
+
+/* Slow Zoom */
+.zoom {
+    transform: scale(25);
+    transition: transform 4.5s ease-in-out;
+}
+</style>
+</head>
+<body>
+
+<div class="main-box" onclick="handleClick()" id="box">
+
+    <div id="waiting" class="waiting-text">
+        💖 I have been waiting for you… 🥺✨
+    </div>
+
+    <div id="message" class="message-box">
+        You are finally here 💫<br>
+        My world feels complete 🌸<br>
+        Every moment led to this ✨<br>
+        Today is all about you 🎂<br>
+        And this… is just the beginning 💕
+    </div>
+
+    <div id="ring" class="ring">💍</div>
+
+</div>
+
+<script>
+let clickCount = 0;
+
+window.onload = () => {
+    setTimeout(() => {
+        document.getElementById("waiting").classList.add("show");
+    }, 600);
+};
+
+function handleClick() {
+    clickCount++;
+
+    if(clickCount === 1) {
+        scatterText();
+        showMessage();
+    }
+
+    else if(clickCount === 2) {
+        vanishTexts();
+        clearBackground();
+        dropRing();
+    }
+}
+
+/* EVEN SCATTER IN ALL DIRECTIONS */
+function scatterText() {
+    const text = "💖 I have been waiting for you… 🥺✨";
+    const container = document.getElementById("box");
+    const waiting = document.getElementById("waiting");
+    waiting.style.display = "none";
+
+    for(let i = 0; i < text.length; i++) {
+        let span = document.createElement("span");
+        span.innerText = text[i];
+        span.classList.add("letter");
+
+        span.style.left = "50%";
+        span.style.top = "50%";
+
+        container.appendChild(span);
+
+        let angle = (i / text.length) * 2 * Math.PI;
+        let radius = 120 + Math.random() * 150;
+
+        setTimeout(() => {
+            span.style.left = 50 + radius * Math.cos(angle) + "%";
+            span.style.top = 50 + radius * Math.sin(angle) + "%";
+            span.style.opacity = 0;
+        }, 100);
+    }
+}
+
+/* SHOW MESSAGE */
+function showMessage() {
+    const msg = document.getElementById("message");
+    setTimeout(() => {
+        msg.style.opacity = "1";
+    }, 800);
+}
+
+/* VANISH ALL TEXT */
+function vanishTexts() {
+    document.getElementById("message").classList.add("fade-out");
+}
+
+/* CLEAR BG + BORDER */
+function clearBackground() {
+    document.body.style.background = "#ffffff";
+    const box = document.getElementById("box");
+    box.style.border = "none";
+    box.style.boxShadow = "none";
+}
+
+/* DROP RING */
+function dropRing() {
+    const ring = document.getElementById("ring");
+
+    setTimeout(() => {
+        ring.classList.add("drop");
+    }, 300);
+
+    setTimeout(() => {
+        ring.classList.add("zoom");
+    }, 2300);
+
+    setTimeout(() => {
+        window.location.href = "page3.html";
+    }, 6500);
+}
+</script>
+
+</body>
+</html>
